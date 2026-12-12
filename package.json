@@ -9,6 +9,7 @@
     "lint": "next lint",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
+    "check:env": "tsx scripts/check-env.ts",
     "dev:webhook": "ngrok http --url=partly-electric-pigeon.ngrok-free.app 3000"
   },
   "dependencies": {

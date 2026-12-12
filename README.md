@@ -4,6 +4,16 @@ This app lets you create AI agents and hold meetings/ conversations with them, s
 
 Built with NextJs 15 and react 19, TRPC, Postgres, Neon ORM, Tailwind CSS + Shadcn, Better Auth, Polar .
 
+## Getting started
+
+```bash
+npm install --legacy-peer-deps   # Stream's SDK has a peer dependency conflict
+cp .env.example .env             # then fill in each value (the file says where to get them)
+npm run check:env                # checks every key against the real service
+npm run db:push                  # creates the tables (needed on a new database)
+npm run dev
+```
+
 ## Packages summary
 
 | Package                                                | Usage                                                                          |
