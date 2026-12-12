@@ -1,13 +1,13 @@
 import { db } from "@/db"
 import { agents, meetings } from "@/db/schema"
 import { streamVideo } from "@/lib/stream-video"
-import { CallEndedEvent, CallSessionParticipantLeftEvent, CallSessionStartedEvent } from "@stream-io/node-sdk"
+import { CallSessionParticipantLeftEvent, CallSessionStartedEvent } from "@stream-io/node-sdk"
 import { and, eq, not } from "drizzle-orm"
 import { NextRequest, NextResponse } from "next/server"
 
 type TPayloadType = Record<string, unknown>
 
-export function verifySignatureWithSDK(body: string, signature: string): boolean {
+function verifySignatureWithSDK(body: string, signature: string): boolean {
   return streamVideo.verifyWebhook(body, signature)
 }
 
