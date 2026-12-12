@@ -32,7 +32,23 @@ const checks: Check[] = [
     run: async () =>
       env("BETTER_AUTH_SECRET").length >= 32
         ? { ok: true, detail: "set" }
-        : { ok: false, detail: "should be at least 32 characters (openssl rand -base64 32)" },
+        : { ok: true, detail: "set, but short. Consider a longer one (openssl rand -base64 32)" },
+  },
+  {
+    name: "Better Auth URL",
+    vars: ["BETTER_AUTH_URL", "NEXT_PUBLIC_APP_URL"],
+    run: async () => {
+      const authUrl = env("BETTER_AUTH_URL").replace(/\/$/, "");
+      const appUrl = env("NEXT_PUBLIC_APP_URL").replace(/\/$/, "");
+      try {
+        new URL(authUrl);
+      } catch {
+        return { ok: false, detail: `BETTER_AUTH_URL is not a valid URL: "${authUrl}"` };
+      }
+      if (authUrl !== appUrl)
+        return { ok: false, detail: `BETTER_AUTH_URL (${authUrl}) and NEXT_PUBLIC_APP_URL (${appUrl}) should match` };
+      return { ok: true, detail: authUrl };
+    },
   },
   {
     name: "Neon database",
